@@ -64,7 +64,7 @@ AMENITIES = {
                  "Sony sound system; books, music and board games"],
  "Outdoors": ["Two sit-on-top kayaks", "Private patio, sundeck and garden", "Outdoor furniture and dining area",
               "Binoculars and telescope for wildlife and stargazing"],
- "Laundry & safety": ["Washer and dryer (shared with owner's suite)", "Smoke and carbon monoxide alarms",
+ "Laundry & safety": ["Washer and dryer", "Smoke and carbon monoxide alarms",
                       "Fire extinguisher, first aid kit", "Self check-in with lockbox"],
 }
 amen_html = "".join(f'<div class="amen"><h3>{e(k)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in v)}</ul></div>'
@@ -79,7 +79,10 @@ feat_html = "".join(f'<blockquote><p>“{e(q)}”</p><cite>{e(c)}</cite></blockq
 
 # ---------- SEO ----------
 SITE_URL = "https://eaglesnest-site.netlify.app"   # change here if you add your own domain
-EMAIL = "eaglesnest.sidney@yahoo.com"
+EMAIL = "eaglesnest.sidney@yahoo.com"   # never written to the page as plain text (anti-spam)
+EMAIL_ENC = EMAIL[::-1]                  # reversed; site.js flips it back on click
+def email_btn(label="Show email address"):
+    return f'<button type="button" class="reveal-email" data-e="{e(EMAIL_ENC)}">{e(label)}</button>'
 TITLE = "Eaglesnest – Waterfront Home on Roberts Bay, Sidney BC | Monthly & Snowbird Stays"
 DESC = ("Furnished 3-bedroom waterfront home on Roberts Bay, Sidney-by-the-Sea, BC. Monthly, snowbird and "
         "summer long stays near Victoria, Swartz Bay ferries and YYJ airport. 5.0 from 25 guest reviews. Book direct.")
@@ -102,7 +105,7 @@ FAQ = [
  ("Are pets allowed?",
   "Pets are considered by special arrangement for stays of 12 weeks or more."),
  ("How do I book?",
-  f"Book directly with the owner: send your dates through the enquiry form on this page or email {EMAIL}, "
+  f"Book directly with the owner: send your dates through the enquiry form on this page or use the \"Show email address\" button, "
   "and we'll reply with availability and pricing."),
 ]
 faq_html = "".join(f'<details class="faq-item"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
@@ -112,7 +115,7 @@ ld = {
  "@context": "https://schema.org",
  "@graph": [
   {"@type": "VacationRental", "@id": SITE_URL + "/#rental", "name": "Eaglesnest", "url": SITE_URL + "/",
-   "description": DESC, "image": img_abs, "email": EMAIL,
+   "description": DESC, "image": img_abs,
    "address": {"@type": "PostalAddress", "addressLocality": "Sidney", "addressRegion": "BC", "addressCountry": "CA"},
    "containedInPlace": {"@type": "Place", "name": "Roberts Bay, North Saanich, Saanich Peninsula, Vancouver Island"},
    "checkinTime": "16:00", "checkoutTime": "11:00",
@@ -260,7 +263,7 @@ page = f"""<!DOCTYPE html>
       <li>No air conditioning (fans provided)</li>
       <li>Stairs from the entrance foyer to the main living area</li>
       <li>Waterfront: supervise children near the water</li>
-      <li>Some spaces (yard, laundry) are shared with the owner's suite</li></ul></div>
+      </ul></div>
   </div>
 </section>
 
@@ -286,14 +289,14 @@ page = f"""<!DOCTYPE html>
       <label>Message<textarea name="message" rows="4" placeholder="Tell us a little about your trip"></textarea></label>
       <button class="btn" type="submit">Send enquiry</button>
     </form>
-    <p class="center note">Prefer email? Write to <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p class="center note">Prefer email? {email_btn()}</p>
   </div>
 </section>
 
 <footer class="foot">
   <p><strong>Eaglesnest</strong> · Roberts Bay, Sidney, British Columbia</p>
   <p class="note">Hosted by Adrian · welcoming guests since 2011</p>
-  <p class="note"><a href="mailto:eaglesnest.sidney@yahoo.com">eaglesnest.sidney@yahoo.com</a></p>
+  <p class="note">{email_btn("Email the owner")}</p>
 </footer>
 
 <div class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
@@ -314,7 +317,7 @@ pub = OUT.parent
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     f'  <url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n</urlset>\n')
 llms = [f"# Eaglesnest – waterfront vacation rental, Sidney BC\n", f"> {DESC}\n",
-        f"Website: {SITE_URL}/  ", f"Booking enquiries: {EMAIL} (book directly with the owner)\n",
+        f"Website: {SITE_URL}/  ", f"Booking enquiries: use the enquiry form or the email button at {SITE_URL}/#contact (book directly with the owner)\n",
         "## Key facts\n", "- Entire upper level of a two-storey waterfront home on Roberts Bay, North Saanich / Sidney-by-the-Sea, Vancouver Island, BC, Canada",
         "- 3 sleeping spaces (queen ensuite; double + single; media room queen sofa bed), 1.5 baths, about 1,500 sq ft, up to 4 guests",
         "- Built for long stays: snowbirds (Sept 15 – Mar 31), summer long stays, relocations, remote work",

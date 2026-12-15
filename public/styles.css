@@ -137,3 +137,5 @@ form .btn:hover{background:#a6741f}
 .faq-item{border-bottom:1px solid var(--line);padding:.9rem 0}
 .faq-item summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:1.05rem}
 .faq-item p{margin:.6rem 0 0;color:var(--ink)}
+.reveal-email{background:none;border:0;padding:0;font:inherit;color:var(--sea);text-decoration:underline;cursor:pointer}
+.contact a,.foot a,.contact .reveal-email,.foot .reveal-email{color:#f0c674}

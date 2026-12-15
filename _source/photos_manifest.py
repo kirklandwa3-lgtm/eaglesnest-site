@@ -46,7 +46,7 @@ PHOTOS = [
  (126, "bedrooms", "Second bedroom"),
  (134, "bedrooms", "Main bathroom"),
  (13,  "bedrooms", "Main bathroom with deep soaker tub"),
- (118, "bedrooms", "Laundry room (shared with the owner's suite)"),
+ (118, "bedrooms", "Laundry room"),
  # Outdoors
  (3,   "outdoor", "Sundeck"),
  (28,  "outdoor", "Sunroom and water-view patio at golden hour"),

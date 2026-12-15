@@ -42,3 +42,9 @@
     if (Math.abs(dx) > 40) show(pos + (dx < 0 ? 1 : -1)); x0 = null;
   });
 })();
+
+// click-to-reveal email (address is stored reversed so scrapers don't find it)
+document.querySelectorAll('.reveal-email').forEach(b => b.addEventListener('click', () => {
+  const a = document.createElement('a'), m = b.dataset.e.split('').reverse().join('');
+  a.href = 'mailto:' + m; a.textContent = m; b.replaceWith(a); a.focus();
+}));
