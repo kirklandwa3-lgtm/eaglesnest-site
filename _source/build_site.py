@@ -83,16 +83,16 @@ EMAIL = "eaglesnest.sidney@yahoo.com"   # never written to the page as plain tex
 EMAIL_ENC = EMAIL[::-1]                  # reversed; site.js flips it back on click
 def email_btn(label="Show email address"):
     return f'<button type="button" class="reveal-email" data-e="{e(EMAIL_ENC)}">{e(label)}</button>'
-TITLE = "Eaglesnest – Waterfront Home on Roberts Bay, Sidney BC | Monthly & Snowbird Stays"
-DESC = ("Furnished 3-bedroom waterfront home on Roberts Bay, Sidney-by-the-Sea, BC. Monthly, snowbird and "
-        "summer long stays near Victoria, Swartz Bay ferries and YYJ airport. 5.0 from 25 guest reviews. Book direct.")
+TITLE = "Eaglesnest – Waterfront Home on Roberts Bay, Sidney BC | Long Stays (90+ Days) & Snowbirds"
+DESC = ("Furnished 3-bedroom waterfront home on Roberts Bay, Sidney-by-the-Sea, BC. Long stays of more than 90 days for snowbirds, "
+        "summer visitors and relocations near Victoria, Swartz Bay ferries and YYJ airport. 5.0 from 25 guest reviews. Book direct.")
 
 FAQ = [
  ("Where is Eaglesnest?",
   "On the waterfront of Roberts Bay in North Saanich, beside Sidney-by-the-Sea on Vancouver Island, British Columbia. "
   "Downtown Sidney is a 20-minute walk along the water, and downtown Victoria is about 25–30 minutes by car."),
- ("Is Eaglesnest suitable for snowbirds and monthly stays?",
-  "Yes. The home is set up for longer stays. Snowbird season runs September 15 to March 31 with a seasonal rate, "
+ ("Is Eaglesnest suitable for snowbirds and long stays?",
+  "Yes. Eaglesnest is offered for long stays of more than 90 days. Snowbird season runs September 15 to March 31 with a seasonal rate, "
   "and summer long stays run April to September. Many guests also use it as a base while relocating to Vancouver Island."),
  ("How many bedrooms and guests?",
   "The upper level has a primary bedroom with a queen bed and ensuite, a second bedroom with a double and a single bed, "
