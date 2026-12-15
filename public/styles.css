@@ -131,3 +131,9 @@ form .btn:hover{background:#a6741f}
 .grid.collapsed .tile:not(.feat){display:none}
 .more-btn{margin-top:1.8rem}
 .more-btn[hidden]{display:none}
+
+/* FAQ */
+.faq{max-width:860px}
+.faq-item{border-bottom:1px solid var(--line);padding:.9rem 0}
+.faq-item summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:1.05rem}
+.faq-item p{margin:.6rem 0 0;color:var(--ink)}

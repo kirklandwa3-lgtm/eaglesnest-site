@@ -77,25 +77,86 @@ featured = [
 ]
 feat_html = "".join(f'<blockquote><p>“{e(q)}”</p><cite>{e(c)}</cite></blockquote>' for q, c in featured)
 
+# ---------- SEO ----------
+SITE_URL = "https://eaglesnest-site.netlify.app"   # change here if you add your own domain
+EMAIL = "eaglesnest.sidney@yahoo.com"
+TITLE = "Eaglesnest – Waterfront Home on Roberts Bay, Sidney BC | Monthly & Snowbird Stays"
+DESC = ("Furnished 3-bedroom waterfront home on Roberts Bay, Sidney-by-the-Sea, BC. Monthly, snowbird and "
+        "summer long stays near Victoria, Swartz Bay ferries and YYJ airport. 5.0 from 25 guest reviews. Book direct.")
+
+FAQ = [
+ ("Where is Eaglesnest?",
+  "On the waterfront of Roberts Bay in North Saanich, beside Sidney-by-the-Sea on Vancouver Island, British Columbia. "
+  "Downtown Sidney is a 20-minute walk along the water, and downtown Victoria is about 25–30 minutes by car."),
+ ("Is Eaglesnest suitable for snowbirds and monthly stays?",
+  "Yes. The home is set up for longer stays. Snowbird season runs September 15 to March 31 with a seasonal rate, "
+  "and summer long stays run April to September. Many guests also use it as a base while relocating to Vancouver Island."),
+ ("How many bedrooms and guests?",
+  "The upper level has a primary bedroom with a queen bed and ensuite, a second bedroom with a double and a single bed, "
+  "a media room with a queen sofa bed, and 1.5 bathrooms. It suits up to 4 guests."),
+ ("How close is it to the ferries and airport?",
+  "BC Ferries at Swartz Bay, the Sidney–Anacortes ferry and Victoria International Airport (YYJ) are all within about "
+  "10 minutes' drive. Buses to Victoria and the Vancouver ferry run every 30 minutes from the corner."),
+ ("Is it good for remote work?",
+  "Yes. There is a dedicated office with a monitor and printer, plus wifi and ethernet."),
+ ("Are pets allowed?",
+  "Pets are considered by special arrangement for stays of 12 weeks or more."),
+ ("How do I book?",
+  f"Book directly with the owner: send your dates through the enquiry form on this page or email {EMAIL}, "
+  "and we'll reply with availability and pricing."),
+]
+faq_html = "".join(f'<details class="faq-item"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+
+img_abs = [f"{SITE_URL}/images/full/{c}-{i:03d}.jpg" for i, c, _ in m.PHOTOS if i in m.FEATURED][:8]
+ld = {
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "VacationRental", "@id": SITE_URL + "/#rental", "name": "Eaglesnest", "url": SITE_URL + "/",
+   "description": DESC, "image": img_abs, "email": EMAIL,
+   "address": {"@type": "PostalAddress", "addressLocality": "Sidney", "addressRegion": "BC", "addressCountry": "CA"},
+   "containedInPlace": {"@type": "Place", "name": "Roberts Bay, North Saanich, Saanich Peninsula, Vancouver Island"},
+   "checkinTime": "16:00", "checkoutTime": "11:00",
+   "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "reviewCount": len(reviews)},
+   "containsPlace": {"@type": "Accommodation", "additionalType": "EntirePlace", "numberOfBedrooms": 3,
+     "numberOfFullBathrooms": 1, "numberOfPartialBathrooms": 1,
+     "occupancy": {"@type": "QuantitativeValue", "maxValue": 4},
+     "floorSize": {"@type": "QuantitativeValue", "value": 1500, "unitCode": "FTK"},
+     "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
+       ["Waterfront", "Beach access", "Kayaks", "Gas fireplace", "Wifi", "Dedicated workspace", "Full kitchen",
+        "Washer and dryer", "Free parking", "BBQ grill", "Patio"]]}},
+  {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
+     "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
+ ]}
+ld_json = json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
 page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eaglesnest · Waterfront Home on Roberts Bay, Sidney BC</title>
-<meta name="description" content="A furnished waterfront home on Roberts Bay in Sidney-by-the-Sea, BC. Long stays for snowbirds, summer visitors, relocations and remote workers.">
-<meta name="robots" content="noindex, nofollow"><!-- DRAFT: remove this line when the site goes live -->
-<meta property="og:title" content="Eaglesnest · Waterfront Home on Roberts Bay">
-<meta property="og:image" content="images/full/view-107.jpg">
+<title>{e(TITLE)}</title>
+<meta name="description" content="{e(DESC)}">
+<link rel="canonical" href="{SITE_URL}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eaglesnest">
+<meta property="og:url" content="{SITE_URL}/">
+<meta property="og:title" content="Eaglesnest – Waterfront Home on Roberts Bay, Sidney BC">
+<meta property="og:description" content="{e(DESC)}">
+<meta property="og:image" content="{SITE_URL}/images/full/view-107.jpg">
+<meta property="og:image:alt" content="View over Roberts Bay from the Eaglesnest deck">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{ld_json}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="draft-banner">Draft for review · photos are temporary · not yet public</div>
 <header class="nav" id="top">
   <a class="brand" href="#top">Eaglesnest</a>
   <nav aria-label="Main">
     <a href="#home">The Home</a><a href="#gallery">Photos</a><a href="#reviews">Reviews</a>
-    <a href="#location">Location</a><a href="#details">Details</a><a class="btn small" href="#contact">Enquire</a>
+    <a href="#location">Location</a><a href="#details">Details</a><a href="#faq">FAQ</a><a class="btn small" href="#contact">Enquire</a>
   </nav>
 </header>
 
@@ -203,6 +264,12 @@ page = f"""<!DOCTYPE html>
   </div>
 </section>
 
+<section id="faq" class="section faq">
+  <p class="eyebrow center">Questions</p>
+  <h2 class="center">Frequently asked questions</h2>
+  <div class="faq-list">{faq_html}</div>
+</section>
+
 <section id="contact" class="section contact">
   <div class="contact-inner">
     <p class="eyebrow center">Enquire</p>
@@ -219,7 +286,7 @@ page = f"""<!DOCTYPE html>
       <label>Message<textarea name="message" rows="4" placeholder="Tell us a little about your trip"></textarea></label>
       <button class="btn" type="submit">Send enquiry</button>
     </form>
-    <p class="center note">Prefer email? Write to <a href="mailto:eaglesnest.sidney@yahoo.com">eaglesnest.sidney@yahoo.com</a></p>
+    <p class="center note">Prefer email? Write to <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
 </section>
 
@@ -240,4 +307,20 @@ page = f"""<!DOCTYPE html>
 </html>
 """
 OUT.write_text(page, encoding="utf-8")
+import datetime
+pub = OUT.parent
+(pub / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /thanks.html\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+(pub / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f'  <url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n</urlset>\n')
+llms = [f"# Eaglesnest – waterfront vacation rental, Sidney BC\n", f"> {DESC}\n",
+        f"Website: {SITE_URL}/  ", f"Booking enquiries: {EMAIL} (book directly with the owner)\n",
+        "## Key facts\n", "- Entire upper level of a two-storey waterfront home on Roberts Bay, North Saanich / Sidney-by-the-Sea, Vancouver Island, BC, Canada",
+        "- 3 sleeping spaces (queen ensuite; double + single; media room queen sofa bed), 1.5 baths, about 1,500 sq ft, up to 4 guests",
+        "- Built for long stays: snowbirds (Sept 15 – Mar 31), summer long stays, relocations, remote work",
+        f"- Guest rating 5.0 from {len(reviews)} reviews (cleanliness 4.8, accuracy 5.0, check-in 5.0, communication 5.0, location 5.0, value 4.9)",
+        "- Check-in after 4 pm, check-out 11 am, self check-in; no smoking, no parties; pets by arrangement for 12+ week stays\n",
+        "## Amenities\n"] + [f"- {k}: " + "; ".join(v) for k, v in AMENITIES.items()] + ["\n## FAQ\n"] + \
+       [f"**{q}**\n{a}\n" for q, a in FAQ]
+(pub / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 print(f"wrote {OUT} – {len(reviews)} reviews, {len(m.PHOTOS)} photos")
