@@ -92,7 +92,7 @@ FAQ = [
   "On the waterfront of Roberts Bay in North Saanich, beside Sidney-by-the-Sea on Vancouver Island, British Columbia. "
   "Downtown Sidney is a 20-minute walk along the water, and downtown Victoria is about 25–30 minutes by car."),
  ("Is Eaglesnest suitable for snowbirds and long stays?",
-  "Yes. Eaglesnest is offered for long stays of more than 90 days. Snowbird season runs September 15 to March 31 with a seasonal rate, "
+  "Yes. Eaglesnest is offered for long stays of more than 90 days, and is ideal for 3–6 month stays. Snowbird season runs September 15 to March 31 with a seasonal rate, "
   "and summer long stays run April to September. Many guests also use it as a base while relocating to Vancouver Island."),
  ("How many bedrooms and guests?",
   "The upper level has a primary bedroom with a queen bed and ensuite, a second bedroom with a double and a single bed, "
@@ -194,6 +194,7 @@ page = f"""<!DOCTYPE html>
 <section class="section who">
   <p class="eyebrow center">Who stays here</p>
   <h2 class="center">Made for longer stays</h2>
+  <p class="center">Ideal for 3–6 month stays: a fully furnished monthly rental on the water, for stays of more than 90 days.</p>
   <div class="cards">
     <div class="card"><h3>Snowbirds</h3><p>Sept 15 – Mar 31. The Saanich Peninsula is the mildest, driest, sunniest corner of Canada. Ask about the snowbird-season rate.</p></div>
     <div class="card"><h3>Summer long stays</h3><p>April – September: kayaking, cycling, golf, Gulf Islands ferries, Butchart Gardens and whale-watching.</p></div>
@@ -320,7 +321,7 @@ llms = [f"# Eaglesnest – waterfront vacation rental, Sidney BC\n", f"> {DESC}\
         f"Website: {SITE_URL}/  ", f"Booking enquiries: use the enquiry form or the email button at {SITE_URL}/#contact (book directly with the owner)\n",
         "## Key facts\n", "- Entire upper level of a two-storey waterfront home on Roberts Bay, North Saanich / Sidney-by-the-Sea, Vancouver Island, BC, Canada",
         "- 3 sleeping spaces (queen ensuite; double + single; media room queen sofa bed), 1.5 baths, about 1,500 sq ft, up to 4 guests",
-        "- Built for long stays: snowbirds (Sept 15 – Mar 31), summer long stays, relocations, remote work",
+        "- Long stays of more than 90 days, ideal for 3–6 month monthly rentals: snowbirds (Sept 15 – Mar 31), summer long stays, relocations, remote work",
         f"- Guest rating 5.0 from {len(reviews)} reviews (cleanliness 4.8, accuracy 5.0, check-in 5.0, communication 5.0, location 5.0, value 4.9)",
         "- Check-in after 4 pm, check-out 11 am, self check-in; no smoking, no parties; pets by arrangement for 12+ week stays\n",
         "## Amenities\n"] + [f"- {k}: " + "; ".join(v) for k, v in AMENITIES.items()] + ["\n## FAQ\n"] + \
