@@ -123,7 +123,6 @@ page = f"""<!DOCTYPE html>
     <p>Pink sunrises silhouette a distant, snow-capped Mount Baker and glint off duck trails across the mirrored waters of the Roberts Bay bird sanctuary. Watch kayakers set off to explore the Gulf Islands National Park, or amble along tree-lined All Bay Road, where fine dining mingles with marinas and yacht charters.</p>
     <p>You have the entire upper level of this two-storey home, plus the entrance lobby and office: a living room with gas fireplace, a sunroom, three outdoor patios, two full bedrooms, 1.5 bathrooms, and a media room with a queen sofa bed.</p>
     <p>The house is set up to feel like home, with libraries of music, films and books, board games, a remote-work office with monitor and printer, two sit-on-top kayaks, and binoculars and a telescope in the sunroom for morning coffee or full-moon nights. The open kitchen has its own barbecue patio.</p>
-    <p class="note">The one-bedroom owner's suite below is lightly occupied seasonally; the laundry room is shared.</p>
   </div>
   <img src="images/full/living-001.jpg" alt="The sunroom overlooking Roberts Bay" loading="lazy">
 </section>
