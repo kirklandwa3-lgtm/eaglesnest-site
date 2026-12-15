@@ -43,6 +43,23 @@ def review_card(r):
             f'<footer><strong>{e(r["name"])}</strong><span>{e(r["when"])}</span>'
             f'{f"<small>{e(sub)}</small>" if sub else ""}</footer>{reply}</article>')
 
+# ---------- remove the host's name from reviews (archive .md stays verbatim) ----------
+NAME_EDITS = [
+ ("Thank you, Adrian, for", "Thank you for"), ("The hosts, Adrian and Connie, were", "The hosts were"),
+ ("Adrian was a perfect host.", "Our host was perfect."), ("Adrian was a great host", "Our host was great"),
+ ("Adrian's place, Eagles Nest in Sidney", "Eagles Nest in Sidney"), ("Adrian's place is", "The place is"),
+ ("Adrian's home is", "The home is"), ("Adrians wonderful house", "the wonderful house"),
+ ("Thank you Adrian we", "Thank you, we"), ("soon..... Adrian", "soon."), (" cheers Adrian", " cheers"),
+ ("Adrian was", "The host was"),
+]
+def scrub(t):
+    for a, b in NAME_EDITS: t = t.replace(a, b)
+    assert "Adrian" not in t, t
+    return t
+for r in reviews:
+    r["body"] = [scrub(x) for x in r["body"]]
+    if r["reply"]: r["reply"] = scrub(r["reply"])
+
 # ---------- gallery ----------
 def tile(i, cat, cap, idx):
     f = f"{cat}-{i:03d}.jpg"
@@ -296,7 +313,7 @@ page = f"""<!DOCTYPE html>
 
 <footer class="foot">
   <p><strong>Eaglesnest</strong> · Roberts Bay, Sidney, British Columbia</p>
-  <p class="note">Hosted by Adrian · welcoming guests since 2011</p>
+  <p class="note">Welcoming guests since 2011</p>
   <p class="note">{email_btn("Email the owner")}</p>
 </footer>
 
