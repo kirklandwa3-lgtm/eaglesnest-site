@@ -219,12 +219,14 @@ page = f"""<!DOCTYPE html>
       <label>Message<textarea name="message" rows="4" placeholder="Tell us a little about your trip"></textarea></label>
       <button class="btn" type="submit">Send enquiry</button>
     </form>
+    <p class="center note">Prefer email? Write to <a href="mailto:eaglesnest.sidney@yahoo.com">eaglesnest.sidney@yahoo.com</a></p>
   </div>
 </section>
 
 <footer class="foot">
   <p><strong>Eaglesnest</strong> · Roberts Bay, Sidney, British Columbia</p>
   <p class="note">Hosted by Adrian · welcoming guests since 2011</p>
+  <p class="note"><a href="mailto:eaglesnest.sidney@yahoo.com">eaglesnest.sidney@yahoo.com</a></p>
 </footer>
 
 <div class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
